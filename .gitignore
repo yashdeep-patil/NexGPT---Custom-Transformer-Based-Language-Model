@@ -1,0 +1,39 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Model checkpoints
+out/
+*.pt
+
+# Data (binary files)
+data/**/train.bin
+data/**/val.bin
+data/**/input.txt
+data/**/meta.pkl
+
+# Wandb
+wandb/
+
+# Jupyter
+*.ipynb
+
+# Compiled files
+*.pyc
