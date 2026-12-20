@@ -52,6 +52,7 @@ print(f"Dataset: {dataset}")
 # Reconstruct model
 # --------------------------------------------------
 model = GPT(config)
+model.load_state_dict(checkpoint["model"])
 model.to(DEVICE)
 model.eval()
 total_parameters = sum(
