@@ -1,0 +1,73 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <title>TinyTransformer Project Architecture</title>
+  <style>
+    .rect { fill: #f0f0f0; stroke: #666; stroke-width: 2; }
+    .rect-title { fill: #333; font-family: Arial; font-size: 14; font-weight: bold; }
+    .rect-label { fill: #555; font-family: Arial; font-size: 12; }
+    .arrow { fill: none; stroke: #888; stroke-width: 2; marker-end: url(#arrowhead); }
+    .arrow-label { font-family: Arial; font-size: 11; fill: #666; }
+    .title { font-family: Arial; font-size: 20; font-weight: bold; fill: #333; text-anchor: middle; }
+    .subtitle { font-family: Arial; font-size: 14; fill: #666; text-anchor: middle; }
+  </marker>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="10" refY="3" orient="auto" fill="#888">
+      <path d="M0,0 L0,6 L9,3 z"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="400" y="40">TinyTransformer: Mini GPT Language Model</text>
+  <text class="subtitle" x="400" y="70">Educational Implementation from Scratch</text>
+
+  <!-- Main Project Box -->
+  <rect x="50" y="120" width="700" height="440" rx="10" />
+
+  <!-- Left Column: Data Pipeline -->
+  <rect x="70" y="150" width="180" height="300" rx="5" />
+  <text x="160" y="165" class="rect-title">Data Pipeline</text>
+  <text x="160" y="185" class="rect-label">TinyStories/Shakespeare</text>
+  <text x="160" y="205" class="rect-label">tokenize → encode</text>
+  <text x="160" y="225" class="rect-label">.bin shards</text>
+  <text x="160" y="245" class="rect-label">meta.pkl</text>
+  <text x="160" y="265" class="rect-label">tokenizer: tiktoken</text>
+
+  <!-- Middle Column: Model Architecture -->
+  <rect x="280" y="150" width="200" height="300" rx="5" />
+  <text x="380" y="165" class="rect-title">Model</text>
+  <text x="380" y="185" class="rect-title">GPT Config</text>
+  <text x="380" y="205" class="rect-label">n_layer, n_head</text>
+  <text x="380" y="225" class="rect-label">n_embd, block_size</text>
+  <text x="380" y="245" class="rect-label">dropout, bias</text>
+  <text x="380" y="265" class="rect-label">Transformer Block</text>
+  <text x="380" y="285" class="rect-label">Self-Attention + MLP</text>
+  <text x="380" y="305" class="rect-label">Weight Tying</text>
+
+  <!-- Right Column: Training -->
+  <rect x="510" y="150" width="200" height="300" rx="5" />
+  <text x="610" y="165" class="rect-title">Training</text>
+  <text x="610" y="185" class="rect-title">Config</text>
+  <text x="610" y="205" class="rect-label">train_mini_gpt.py</text>
+  <text x="610" y="225" class="rect-label">Batch size, LR</text>
+  <text x="610" y="245" class="rect-label">Iterations</text>
+  <text x="610" y="265" class="rect-label">Loss: CrossEntropy</text>
+  <text x="610" y="285" class="rect-label">Checkpoint</text>
+  <text x="610" y="285" class="rect-label">ckpt.pt</text>
+
+  <!-- Flow Arrows -->
+  <path class="arrow" d="M250 225 Q200 280 200 310" />
+  <path class="arrow" d="M530 225 Q480 280 480 310" />
+
+  <!-- Arrow labels -->
+  <text x="220" y="280" class="arrow-label">data → model</text>
+  <text x="500" y="280" class="arrow-label">config → training</text>
+
+  <!-- Bottom: Components -->
+  <g transform="translate(0, 440)">
+    <text x="50" y="20" class="rect-title">Core Components</text>
+    <line x1="70" y1="30" x2="270" y2="30" stroke="#888" stroke-width="1"/>
+    <text x="85" y="35" class="rect-label">model.py</text>
+    <line x1="280" y1="30" x2="490" y2="30" stroke="#888" stroke-width="1"/>
+    <text x="295" y="35" class="rect-label">train.py</text>
+    <line x1="500" y1="30" x2="680" y2="30" stroke="#888" stroke-width="1"/>
+    <text x="515" y="35" class="rect-label">sample.py</text>
+  </g>
+</svg>
