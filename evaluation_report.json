@@ -1,0 +1,45 @@
+{
+  "project": "NexGPT",
+  "evaluation_type": "Experimental model evaluation",
+  "model_information": {
+    "dataset": "shakespeare_char",
+    "total_parameters": 3230208,
+    "architecture": {
+        "n_layer": 4,
+        "n_head": 4,
+        "n_embd": 256,
+        "block_size": 256,
+        "bias": False,
+        "vocab_size": 65,
+        "dropout": 0.1
+    },
+    "checkpoint_iteration": 1
+  },
+  "language_model_metrics": {
+    "checkpoint_best_validation_loss": 4.220516204833984,
+    "fresh_validation_loss": null,
+    "character_level_perplexity": null,
+    "evaluation_batches": 200,
+    "batch_size": 64,
+    "random_seed": 42,
+    "device": "cpu"
+  },
+  "training_summary": {
+    "training_iterations": 1,
+    "final_logged_training_loss": 4.220516204833984,
+    "training_loss_source": "Manually inspected checkpoint from local run",
+    "automatically_logged": false
+  },
+  "generation_analysis": {
+    "sample_file": null,
+    "total_words": null,
+    "unique_words": null,
+    "vocabulary_diversity": null,
+    "repeated_words": null,
+    "qualitative_observations": [
+        "Model untrained (iteration 1)",
+        "High loss expected at early training stage"
+    ],
+    "sample_size_warning": null
+  }
+}
