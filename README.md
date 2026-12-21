@@ -15,7 +15,9 @@ The default mini configuration in `config/train_mini_gpt.py` uses:
 | Embedding width | 256 |
 | Context length | 256 characters |
 | Vocabulary | 65 characters |
-| Parameters | 3.23M total parameters; the training console reports 3.16M because it excludes 65,536 positional-embedding parameters. |
+| Parameters | 3.23M total (3.16M excluding position embeddings) |
+
+The training console reports 3.16M because `model.get_num_params()` intentionally excludes the 65,536 learned positional-embedding parameters. The full model has 3,230,208 trainable parameters.
 
 ## Quick start
 
@@ -54,7 +56,7 @@ The best saved checkpoint was produced at step 3,800. It was then evaluated inde
 | Character-level perplexity | 4.5234 |
 | Evaluation targets sampled | 3,276,800 |
 
-The full training log, evaluation log, generation samples, and machine-readable report are in [`phase2_artifacts/`](phase2_artifacts/). The checkpoint is intentionally excluded from Git because it is a generated 39 MB binary artifact.
+The full training log, evaluation log, generation samples, and machine-readable report are in [`phase2_artifacts/`](phase2_artifacts/). The checkpoint is intentionally excluded from Git because it is a generated 37.0 MiB (38.8 MB) binary artifact.
 
 Example generated continuation:
 
@@ -97,7 +99,7 @@ NOTICE                           nanoGPT attribution and license notice
 ```
 
 ## Reproducibility notes
-0
+
 - Checkpoints and prepared binary datasets are intentionally ignored by Git because they are generated artifacts.
 - `evaluate.py` accepts normal and `torch.compile`-prefixed checkpoints.
 - The evaluator samples deterministic random windows. Those windows overlap, so the reported standard deviation is descriptive rather than a confidence interval over independent examples.
