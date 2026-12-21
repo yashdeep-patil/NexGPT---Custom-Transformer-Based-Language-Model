@@ -1,4 +1,4 @@
-# Mini GPT: Character-Level Shakespeare Model
+# NexGPT: Character-Level Shakespeare Transformer
 
 An educational PyTorch adaptation of [nanoGPT](https://github.com/karpathy/nanoGPT). It trains a small decoder-only Transformer to predict the next character in Shakespeare text.
 
@@ -15,7 +15,7 @@ The default mini configuration in `config/train_mini_gpt.py` uses:
 | Embedding width | 256 |
 | Context length | 256 characters |
 | Vocabulary | 65 characters |
-| Parameters | 3.23M (including position embeddings) |
+| Parameters | 3.23M total parameters; the training console reports 3.16M because it excludes 65,536 positional-embedding parameters. |
 
 ## Quick start
 
@@ -97,7 +97,7 @@ NOTICE                           nanoGPT attribution and license notice
 ```
 
 ## Reproducibility notes
-
+0
 - Checkpoints and prepared binary datasets are intentionally ignored by Git because they are generated artifacts.
 - `evaluate.py` accepts normal and `torch.compile`-prefixed checkpoints.
 - The evaluator samples deterministic random windows. Those windows overlap, so the reported standard deviation is descriptive rather than a confidence interval over independent examples.
