@@ -6,7 +6,7 @@ eval_interval = 100
 eval_iters = 100
 log_interval = 10
 
-always_save_checkpoint = True
+always_save_checkpoint = False
 
 wandb_log = False
 wandb_project = 'mini-gpt'
@@ -17,7 +17,7 @@ gradient_accumulation_steps = 1
 batch_size = 64
 block_size = 256
 
-# Mini GPT model (~3.5M parameters)
+# Mini GPT model (~3.23M parameters including position embeddings)
 n_layer = 4
 n_head = 4
 n_embd = 256

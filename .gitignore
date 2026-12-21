@@ -33,7 +33,6 @@ data/**/meta.pkl
 wandb/
 
 # Jupyter
-*.ipynb
 
 # Compiled files
 *.pyc

@@ -1,0 +1,9 @@
+# Core runtime dependencies
+torch>=2.0
+numpy>=1.24
+tiktoken>=0.5
+requests>=2.31
+
+# Optional: required only for GPT-2 weight import or experiment tracking
+# transformers>=4.30
+# wandb>=0.15

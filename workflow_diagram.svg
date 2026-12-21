@@ -8,7 +8,7 @@
     .phase { fill: #fdcb6e; stroke: #bdc3c7; stroke-width: 1; rx: 3; }
     .phase-title { fill: #2c3e50; font-family: Arial; font-size: 12; font-weight: bold; text-anchor: middle; }
     .step-number { fill: #e74c3c; font-family: Arial; font-size: 16; font-weight: bold; }
-  </marker>
+  </style>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="3" orient="auto" fill="#34495e">
       <path d="M0,0 L0,6 L9,3 z"/>
