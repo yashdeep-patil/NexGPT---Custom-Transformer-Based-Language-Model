@@ -19,6 +19,8 @@ The default mini configuration in `config/train_mini_gpt.py` uses:
 
 The training console reports 3.16M because `model.get_num_params()` intentionally excludes the 65,536 learned positional-embedding parameters. The full model has 3,230,208 trainable parameters.
 
+![NexGPT architecture](project_architecture.svg)
+
 ## Quick start
 
 Python 3.10+ is recommended.
@@ -70,6 +72,8 @@ What, is all of the first?
 
 The model reliably learns speaker labels, dialogue structure, and Shakespeare-like phrasing, but it still produces grammatical errors and incoherent lines. That limitation is expected for a small character-level model.
 
+![Training workflow](workflow_diagram.svg)
+
 Evaluate a checkpoint:
 
 ```bash
@@ -98,9 +102,12 @@ requirements.txt                 runtime dependencies
 NOTICE                           nanoGPT attribution and license notice
 ```
 
+`bench.py`, the GPT-2 configuration files, and the OpenWebText preparation scripts are inherited nanoGPT reference utilities. They were not used in the reported Shakespeare experiment.
+
 ## Reproducibility notes
 
 - Checkpoints and prepared binary datasets are intentionally ignored by Git because they are generated artifacts.
+- Training saves `ckpt.pt` when validation improves and saves `last_ckpt.pt` after the final update, so the final state can be evaluated separately from the best checkpoint.
 - `evaluate.py` accepts normal and `torch.compile`-prefixed checkpoints.
 - The evaluator samples deterministic random windows. Those windows overlap, so the reported standard deviation is descriptive rather than a confidence interval over independent examples.
 - Use `--seed=<integer>` with `train.py` to reproduce initialization and batch sampling for a given environment.

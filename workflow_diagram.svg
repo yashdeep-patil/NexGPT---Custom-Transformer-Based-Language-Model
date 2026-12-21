@@ -1,117 +1,22 @@
-<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-  <title>End-to-End Training Workflow</title>
-  <style>
-    .node { fill: #e8f4fd; stroke: #2c3e50; stroke-width: 2; rx: 5; }
-    .node-title { fill: #2c3e50; font-family: Arial; font-size: 13; font-weight: bold; text-anchor: middle; }
-    .edge { fill: none; stroke: #34495e; stroke-width: 2; marker-end: url(#arrow); }
-    .edge-label { font-family: Arial; font-size: 11; fill: #7f8c8d; }
-    .phase { fill: #fdcb6e; stroke: #bdc3c7; stroke-width: 1; rx: 3; }
-    .phase-title { fill: #2c3e50; font-family: Arial; font-size: 12; font-weight: bold; text-anchor: middle; }
-    .step-number { fill: #e74c3c; font-family: Arial; font-size: 16; font-weight: bold; }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+  <title id="title">NexGPT experiment workflow</title>
+  <desc id="desc">The Shakespeare text is prepared as character IDs, used to train a mini GPT, evaluated from a checkpoint, and sampled for generated text.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="3" orient="auto" fill="#34495e">
-      <path d="M0,0 L0,6 L9,3 z"/>
-    </marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <style>
+      .box { stroke:#334155; stroke-width:2; rx:12; } .heading { font:600 17px Arial; fill:#0f172a; text-anchor:middle; } .text { font:14px Arial; fill:#334155; text-anchor:middle; } .arrow { stroke:#475569; stroke-width:2; marker-end:url(#arrow); } .title { font:600 25px Arial; fill:#0f172a; text-anchor:middle; }
+    </style>
   </defs>
-
-  <!-- Phases -->
-  <g transform="translate(50, 50)">
-    <text class="phase-title" x="150" y="30">Phase 1: Data Preparation</text>
-    <text x="150" y="50" class="step-number">1</text>
-  </g>
-
-  <rect x="50" y="90" width="200" height="80" />
-  <text x="150" y="115" class="node-title">Download Dataset</text>
-  <text x="150" y="135" class="node-label">TinyStories/Shakespeare</text>
-
-  <g transform="translate(300, 50)">
-    <text class="phase-title" x="150" y="30">Phase 2: Tokenization</text>
-    <text x="150" y="50" class="step-number">2</text>
-  </g>
-
-  <rect x="250" y="90" width="200" height="80" />
-  <text x="350" y="115" class="node-title">Train BPE Tokenizer</text>
-  <text x="350" y="135" class="node-label">tiktoken</text>
-  <text x="350" y="155" class="node-label">vocab_size</text>
-
-  <g transform="translate(550, 50)">
-    <text class="phase-title" x="150" y="30">Phase 3: Encode Data</text>
-    <text x="150" y="50" class="step-number">3</text>
-  </g>
-
-  <rect x="500" y="90" width="200" height="80" />
-  <text x="600" y="115" class="node-title">Encode .txt → .bin</text>
-  <text x="600" y="135" class="node-label">numpy memmap</text>
-  <text x="600" y="155" class="node-label">train.bin, val.bin</text>
-
-  <!-- Phase 4 -->
-  <g transform="translate(750, 50)">
-    <text class="phase-title" x="150" y="30">Phase 4: Config</text>
-    <text x="150" y="50" class="step-number">4</text>
-  </g>
-
-  <rect x="700" y="90" width="100" height="80" />
-  <text x="750" y="115" class="node-title">Config</text>
-  <text x="750" y="135" class="node-label">train_mini_gpt.py</text>
-
-  <!-- Training Phase -->
-  <g transform="translate(50, 200)">
-    <text class="phase-title" x="150" y="30">Phase 5: Training Loop</text>
-    <text x="150" y="50" class="step-number">5</text>
-  </g>
-
-  <rect x="50" y="240" width="300" height="120" />
-  <text x="200" y="265" class="node-title">python train.py config...</text>
-  <text x="200" y="285" class="node-label">--device=cuda --compile</text>
-  <text x="200" y="305" class="node-label">CrossEntropy loss</text>
-  <text x="200" y="325" class="node-label">LR decay cosine</text>
-
-  <!-- Phase 6 -->
-  <g transform="translate(370, 200)">
-    <text class="phase-title" x="150" y="30">Phase 6: Evaluation</text>
-    <text x="150" y="50" class="step-number">6</text>
-  </g>
-
-  <rect x="320" y="240" width="200" height="120" />
-  <text x="420" y="265" class="node-title">estimate_loss()</text>
-  <text x="420" y="285" class="node-label">train/val loss</text>
-  <text x="420" y="305" class="node-label">best checkpoint</text>
-  <text x="420" y="325" class="node-label">early stopping</text>
-
-  <!-- Phase 7 -->
-  <g transform="translate(590, 200)">
-    <text class="phase-title" x="150" y="30">Phase 7: Sampling</text>
-    <text x="150" y="50" class="step-number">7</text>
-  </g>
-
-  <rect x="550" y="240" width="200" height="120" />
-  <text x="650" y="265" class="node-title">python sample.py</text>
-  <text x="650" y="285" class="node-label">prompt → text</text>
-  <text x="650" y="305" class="node-label">max_new_tokens</text>
-  <text x="650" y="325" class="node-label">temperature</text>
-
-  <!-- Arrows -->
-  <path class="edge" d="M250 170 Q200 220 200 240" />
-  <path class="edge" d="M500 170 Q450 220 450 240" />
-  <path class="edge" d="M750 170 Q700 220 700 240" />
-  <path class="edge" d="M350 290 Q300 340 300 360" />
-  <path class="edge" d="M550 290 Q500 340 500 360" />
-  <path class="edge" d="M750 290 Q700 340 700 360" />
-
-  <!-- Arrow labels -->
-  <text x="230" y="230" class="edge-label">next phase</text>
-  <text x="510" y="230" class="edge-label">next phase</text>
-  <text x="760" y="230" class="edge-label">next phase</text>
-
-  <!-- Bottom: Components -->
-  <g transform="translate(0, 440)">
-    <text x="50" y="20" class="phase-title">Core Scripts</text>
-    <line x1="70" y1="30" x2="270" y2="30" stroke="#7f8c8d" stroke-width="1"/>
-    <text x="85" y="35" class="node-label">model.py</text>
-    <line x1="280" y1="30" x2="490" y2="30" stroke="#7f8c8d" stroke-width="1"/>
-    <text x="295" y="35" class="node-label">train.py</text>
-    <line x1="500" y1="30" x2="680" y2="30" stroke="#7f8c8d" stroke-width="1"/>
-    <text x="515" y="35" class="node-label">sample.py</text>
-  </g>
+  <rect width="1000" height="310" fill="#f8fafc"/>
+  <text x="500" y="40" class="title">NexGPT Reproducible Training Workflow</text>
+  <rect x="30" y="105" width="180" height="120" class="box" fill="#dbeafe"/>
+  <text x="120" y="140" class="heading">1. Prepare data</text><text x="120" y="166" class="text">Tiny Shakespeare text</text><text x="120" y="187" class="text">character vocabulary (65)</text><text x="120" y="208" class="text">train.bin / val.bin</text>
+  <rect x="280" y="105" width="180" height="120" class="box" fill="#ede9fe"/>
+  <text x="370" y="140" class="heading">2. Train</text><text x="370" y="166" class="text">4-layer causal GPT</text><text x="370" y="187" class="text">AdamW + cosine decay</text><text x="370" y="208" class="text">periodic validation</text>
+  <rect x="530" y="105" width="180" height="120" class="box" fill="#dcfce7"/>
+  <text x="620" y="140" class="heading">3. Save checkpoints</text><text x="620" y="166" class="text">best validation model</text><text x="620" y="187" class="text">final-state model</text><text x="620" y="208" class="text">optimizer + config</text>
+  <rect x="780" y="105" width="180" height="120" class="box" fill="#fef3c7"/>
+  <text x="870" y="140" class="heading">4. Evaluate &amp; sample</text><text x="870" y="166" class="text">validation loss / perplexity</text><text x="870" y="187" class="text">JSON report + logs</text><text x="870" y="208" class="text">autoregressive text</text>
+  <line x1="210" y1="165" x2="280" y2="165" class="arrow"/><line x1="460" y1="165" x2="530" y2="165" class="arrow"/><line x1="710" y1="165" x2="780" y2="165" class="arrow"/>
+  <text x="500" y="270" class="text">All reported results should be traceable to the exact training command, checkpoint, evaluation report, and generated samples.</text>
 </svg>

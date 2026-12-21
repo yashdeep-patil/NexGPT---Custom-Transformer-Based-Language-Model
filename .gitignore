@@ -39,3 +39,7 @@ wandb/
 
 # Downloaded experiment archive (the checkpoint itself is already covered by *.pt)
 phase2_artifacts.zip
+
+# Ad hoc evaluation output; the verified experiment report is archived below.
+evaluation_report.json
+!phase2_artifacts/evaluation_report.json

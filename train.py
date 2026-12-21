@@ -194,7 +194,7 @@ if block_size < model.config.block_size:
 model.to(device)
 
 # initialize a GradScaler. If enabled=False scaler is a no-op
-scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+scaler = torch.amp.GradScaler('cuda', enabled=(dtype == 'float16'))
 
 # optimizer
 optimizer = model.configure_optimizers(weight_decay, learning_rate, (beta1, beta2), device_type)
@@ -253,6 +253,42 @@ t0 = time.time()
 local_iter_num = 0 # number of iterations in the lifetime of this process
 raw_model = model.module if ddp else model # unwrap DDP container if needed
 running_mfu = -1.0
+
+def evaluate_and_checkpoint(step, current_lr, save_final_state=False):
+    """Evaluate the model and persist the best and, optionally, final state."""
+    global best_val_loss
+    losses = estimate_loss()
+    print(f"step {step}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
+    if wandb_log:
+        wandb.log({
+            "iter": step,
+            "train/loss": losses['train'],
+            "val/loss": losses['val'],
+            "lr": current_lr,
+            "mfu": running_mfu * 100,
+        })
+    improved = losses['val'] < best_val_loss
+    if improved:
+        best_val_loss = losses['val']
+    if step == 0:
+        return
+
+    checkpoint = {
+        'model': raw_model.state_dict(),
+        'optimizer': optimizer.state_dict(),
+        'model_args': model_args,
+        'iter_num': step,
+        'best_val_loss': best_val_loss,
+        'last_val_loss': losses['val'],
+        'config': config,
+    }
+    if improved or always_save_checkpoint:
+        print(f"saving best checkpoint to {out_dir}")
+        torch.save(checkpoint, os.path.join(out_dir, 'ckpt.pt'))
+    if save_final_state:
+        print(f"saving final checkpoint to {out_dir}")
+        torch.save(checkpoint, os.path.join(out_dir, 'last_ckpt.pt'))
+
 while True:
 
     # determine and set the learning rate for this iteration
@@ -262,31 +298,7 @@ while True:
 
     # evaluate the loss on train/val sets and write checkpoints
     if iter_num % eval_interval == 0 and master_process:
-        losses = estimate_loss()
-        print(f"step {iter_num}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
-        if wandb_log:
-            wandb.log({
-                "iter": iter_num,
-                "train/loss": losses['train'],
-                "val/loss": losses['val'],
-                "lr": lr,
-                "mfu": running_mfu*100, # convert to percentage
-            })
-        improved = losses['val'] < best_val_loss
-        if improved:
-            best_val_loss = losses['val']
-        if improved or always_save_checkpoint:
-            if iter_num > 0:
-                checkpoint = {
-                    'model': raw_model.state_dict(),
-                    'optimizer': optimizer.state_dict(),
-                    'model_args': model_args,
-                    'iter_num': iter_num,
-                    'best_val_loss': best_val_loss,
-                    'config': config,
-                }
-                print(f"saving checkpoint to {out_dir}")
-                torch.save(checkpoint, os.path.join(out_dir, 'ckpt.pt'))
+        evaluate_and_checkpoint(iter_num, lr)
     if iter_num == 0 and eval_only:
         break
 
@@ -333,6 +345,9 @@ while True:
 
     # termination conditions
     if iter_num >= max_iters:
+        if master_process:
+            final_lr = get_lr(iter_num) if decay_lr else learning_rate
+            evaluate_and_checkpoint(iter_num, final_lr, save_final_state=True)
         break
 
 if ddp:
