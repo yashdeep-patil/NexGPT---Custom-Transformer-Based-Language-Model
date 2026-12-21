@@ -1,5 +1,5 @@
 number of parameters: 3.16M
-Evaluating out-mini-gpt/ckpt.pt on cuda (200 batches)...
-Validation loss: 1.5093
-Character-level perplexity: 4.5234
-Wrote report: evaluation_report.json
+Evaluating out-mini-gpt/last_ckpt.pt on cuda (200 batches)...
+Validation loss: 1.5086
+Character-level perplexity: 4.5205
+Wrote report: phase2_artifacts/evaluation_report.json

@@ -1,9 +1,1 @@
-Colab runtime verification performed before the Phase 2 training run
-
-PyTorch: 2.14.1+cu130
-CUDA available: True
-GPU: Tesla T4
-
-The exact `nvidia-smi -L` output was not retained. This file records the
-runtime check captured before training; a future rerun should also save the
-direct `nvidia-smi -L` output.
+GPU 0: Tesla T4 (UUID: GPU-6521a1b2-dab9-170f-e48a-7ad6eb5003a5)

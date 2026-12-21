@@ -1,7 +1,7 @@
 {
-  "checkpoint": "out-mini-gpt/ckpt.pt",
-  "checkpoint_iteration": 3800,
-  "checkpoint_best_validation_loss": 1.5051034688949585,
+  "checkpoint": "out-mini-gpt/last_ckpt.pt",
+  "checkpoint_iteration": 4000,
+  "checkpoint_best_validation_loss": 1.5055209398269653,
   "dataset": "shakespeare_char",
   "model": {
     "block_size": 256,
@@ -13,9 +13,9 @@
     "bias": false
   },
   "evaluation": {
-    "validation_loss": 1.5092529505491257,
-    "character_level_perplexity": 4.523350365391103,
-    "batch_loss_standard_deviation": 0.0298811038272599,
+    "validation_loss": 1.508623799085617,
+    "character_level_perplexity": 4.520505387943461,
+    "batch_loss_standard_deviation": 0.030050842050832027,
     "batches": 200,
     "batch_size": 64,
     "sequence_length": 256,

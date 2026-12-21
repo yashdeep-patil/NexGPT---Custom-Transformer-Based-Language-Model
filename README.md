@@ -49,13 +49,14 @@ python train.py config/train_mini_gpt.py \
   --max_iters=4000 --lr_decay_iters=4000 --eval_interval=200
 ```
 
-The best saved checkpoint was produced at step 3,800. It was then evaluated independently on 200 deterministic batches of 64 sequences, each 256 characters long.
+The best-validation checkpoint was produced at step 3,800. The training loop also saved the exact final state at step 4,000, which was evaluated independently on 200 deterministic batches of 64 sequences, each 256 characters long.
 
 | Metric | Verified result |
 | --- | ---: |
-| Best training-time validation loss | 1.5051 |
-| Independent validation loss | 1.5093 |
-| Character-level perplexity | 4.5234 |
+| Best training-time validation loss (step 3,800) | 1.5055 |
+| Final training-time validation loss (step 4,000) | 1.5065 |
+| Independent final-checkpoint validation loss | 1.5086 |
+| Final-checkpoint character-level perplexity | 4.5205 |
 | Evaluation targets sampled | 3,276,800 |
 
 The full training log, evaluation log, generation samples, and machine-readable report are in [`phase2_artifacts/`](phase2_artifacts/). The checkpoint is intentionally excluded from Git because it is a generated 37.0 MiB (38.8 MB) binary artifact.
