@@ -29,6 +29,11 @@ def load_checkpoint_model(checkpoint_path, device):
     return checkpoint, model, config
 
 
+def json_value(value):
+    """Convert scalar tensors saved by older checkpoints to JSON values."""
+    return value.item() if isinstance(value, torch.Tensor) and value.numel() == 1 else value
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", default="out-mini-gpt/ckpt.pt")
@@ -82,8 +87,8 @@ def main():
     validation_loss = weighted_loss / total_targets
     report = {
         "checkpoint": args.checkpoint,
-        "checkpoint_iteration": checkpoint.get("iter_num"),
-        "checkpoint_best_validation_loss": checkpoint.get("best_val_loss"),
+        "checkpoint_iteration": json_value(checkpoint.get("iter_num")),
+        "checkpoint_best_validation_loss": json_value(checkpoint.get("best_val_loss")),
         "dataset": dataset,
         "model": vars(config),
         "evaluation": {
