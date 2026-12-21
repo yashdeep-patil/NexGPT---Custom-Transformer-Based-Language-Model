@@ -33,7 +33,40 @@ Train on CPU:
 python train.py config/train_mini_gpt.py --device=cpu --compile=False
 ```
 
-For a GPU run, replace `--device=cpu` with `--device=cuda`. The final experiment command, logs, checkpoint, and measured results will be added after the reproducibility run.
+For a GPU run, replace `--device=cpu` with `--device=cuda`. A verified GPU experiment and its logs are documented below.
+
+## Verified experiment
+
+A clean run was completed in Google Colab on an NVIDIA Tesla T4. The model was trained from scratch for 4,000 updates using the default mini-GPT configuration and this command:
+
+```bash
+python train.py config/train_mini_gpt.py \
+  --device=cuda --dtype=float16 --compile=False \
+  --max_iters=4000 --lr_decay_iters=4000 --eval_interval=200
+```
+
+The best saved checkpoint was produced at step 3,800. It was then evaluated independently on 200 deterministic batches of 64 sequences, each 256 characters long.
+
+| Metric | Verified result |
+| --- | ---: |
+| Best training-time validation loss | 1.5051 |
+| Independent validation loss | 1.5093 |
+| Character-level perplexity | 4.5234 |
+| Evaluation targets sampled | 3,276,800 |
+
+The full training log, evaluation log, generation samples, and machine-readable report are in [`phase2_artifacts/`](phase2_artifacts/). The checkpoint is intentionally excluded from Git because it is a generated 39 MB binary artifact.
+
+Example generated continuation:
+
+```text
+KING RICHARD III:
+Then I may said and shore stood more for the king.
+
+HENRY BOLINGBROKE:
+What, is all of the first?
+```
+
+The model reliably learns speaker labels, dialogue structure, and Shakespeare-like phrasing, but it still produces grammatical errors and incoherent lines. That limitation is expected for a small character-level model.
 
 Evaluate a checkpoint:
 

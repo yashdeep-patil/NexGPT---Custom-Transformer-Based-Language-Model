@@ -36,3 +36,6 @@ wandb/
 
 # Compiled files
 *.pyc
+
+# Downloaded experiment archive (the checkpoint itself is already covered by *.pt)
+phase2_artifacts.zip

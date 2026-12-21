@@ -1,7 +1,7 @@
 {
   "checkpoint": "out-mini-gpt/ckpt.pt",
-  "checkpoint_iteration": 1,
-  "checkpoint_best_validation_loss": 4.220516204833984,
+  "checkpoint_iteration": 3800,
+  "checkpoint_best_validation_loss": 1.5051034688949585,
   "dataset": "shakespeare_char",
   "model": {
     "block_size": 256,
@@ -10,17 +10,17 @@
     "n_head": 4,
     "n_embd": 256,
     "dropout": 0.1,
-    "bias": true
+    "bias": false
   },
   "evaluation": {
-    "validation_loss": 3.622666517893473,
-    "character_level_perplexity": 37.43726197379826,
-    "batch_loss_standard_deviation": 0.008396042248130222,
-    "batches": 3,
+    "validation_loss": 1.5092529505491257,
+    "character_level_perplexity": 4.523350365391103,
+    "batch_loss_standard_deviation": 0.0298811038272599,
+    "batches": 200,
     "batch_size": 64,
     "sequence_length": 256,
-    "sampled_target_characters": 49152,
+    "sampled_target_characters": 3276800,
     "seed": 42,
-    "device": "cpu"
+    "device": "cuda"
   }
 }
